@@ -2,9 +2,7 @@ name: iGallery Android Build
 
 on:
   push:
-    branches:
-      - main
-      - master
+    branches: [main, master]
   workflow_dispatch:
 
 permissions:
@@ -28,16 +26,14 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install Android SDK
+      - name: Install SDK
         run: |
           sdkmanager "platforms;android-34"
           sdkmanager "build-tools;34.0.0"
 
-      - name: Grant permission
-        run: chmod +x gradlew
-
       - name: Build APK
         run: |
+          chmod +x gradlew
           ./gradlew clean testDebugUnitTest assembleDebug assembleRelease --stacktrace --no-daemon
 
       - name: Upload APK
